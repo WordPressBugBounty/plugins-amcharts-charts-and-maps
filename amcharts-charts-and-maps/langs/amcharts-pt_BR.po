@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: amCharts: Charts and Maps\n"
+"Project-Id-Version: amCharts: Code-based Charts\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/amcharts-charts-and-maps\n"
 "POT-Creation-Date: 2026-11-30 13:25+0000\n"
 "PO-Revision-Date: 2026-11-30 00:00+0000\n"
@@ -526,8 +526,8 @@ msgid "Try Chart Maker"
 msgstr "Experimente o Chart Maker"
 
 #: lib/block/amcharts_block.js:128
-msgid "amCharts Chart Maker"
-msgstr "amCharts Chart Maker"
+msgid "Chart Maker link (embed)"
+msgstr "Link do Chart Maker (incorporar)"
 
 #: lib/block/amcharts_block.js:129
 msgid "Embed a chart or map published with amCharts Chart Maker."
@@ -535,8 +535,8 @@ msgstr "Incorpore um gráfico ou mapa publicado com o amCharts Chart Maker."
 
 #. Plugin Name of the plugin
 #: amcharts.php
-msgid "amCharts: Charts and Maps"
-msgstr "amCharts: Charts and Maps"
+msgid "amCharts: Code-based Charts"
+msgstr "amCharts: Code-based Charts"
 
 #. Description of the plugin
 #: amcharts.php
