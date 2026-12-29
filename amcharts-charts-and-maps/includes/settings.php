@@ -83,7 +83,7 @@ function amcharts_settings_show() {
   
   // process save
   $errors = array();
-  if ( !empty( $_POST ) && wp_verify_nonce( $_POST['amcharts_nonce'], AMCHARTS_NONCE ) ) {
+  if ( !empty( $_POST['amcharts_nonce'] ) && wp_verify_nonce( $_POST['amcharts_nonce'], AMCHARTS_NONCE ) ) {
     
     // save previous location setting for checking later
     $prev_location = $settings['location'];
@@ -248,6 +248,13 @@ function amcharts_settings_show() {
               <a href="<?php echo esc_url( AMCHARTS_CHART_MAKER_URL ); ?>" target="_blank" rel="noopener" class="button"><?php _e( 'Open Chart Maker', 'amcharts' ); ?></a>
             </p>
             <p class="description"><?php _e( 'Prefer building charts visually? Create and publish a chart in amCharts Chart Maker, then paste its link on its own line in any post or page to embed it.', 'amcharts' ); ?></p>
+            <p class="description"><?php
+              printf(
+                /* translators: %s: link to the amCharts Chart Maker plugin page */
+                __( 'Want to design charts visually, starting from a wide choice of ready-made templates? Try the %s. It is a separate free plugin by amCharts.', 'amcharts' ),
+                '<a href="' . esc_url( AMCHARTS_CHART_MAKER_PLUGIN_URL ) . '" target="_blank" rel="noopener">' . __( 'amCharts Chart Maker plugin', 'amcharts' ) . '</a>'
+              );
+            ?></p>
           </fieldset>
         </td>
       </tr>

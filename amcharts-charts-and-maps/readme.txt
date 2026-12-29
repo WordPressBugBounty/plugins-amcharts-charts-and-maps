@@ -1,10 +1,11 @@
 === amCharts: Code-based Charts ===
 Contributors: amcharts, martynasma
 Tags: charts, maps, graphs, data visualization, amcharts
-Requires at least: 3.5
+Requires at least: 5.6
+Requires PHP: 7.4
 Tested up to: 7.2.0
-Version: 1.4.12
-Stable tag: 1.4.12
+Version: 1.4.13
+Stable tag: 1.4.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,6 +23,8 @@ Create a chart or map once in the admin, then insert it anywhere:
 * **PHP:** `<?php amcharts_insert( 'my-chart' ); ?>`
 
 Prefer building charts visually? Make one in [amCharts Chart Maker](https://live.amcharts.com/), publish it, and paste its link on its own line in any post or page. The plugin embeds it automatically.
+
+Want to edit charts visually from ready-made templates and keep them stored in WordPress? See the separate [amCharts Chart Maker plugin](https://www.amcharts.com/chart-maker/wordpress/). It isn't on WordPress.org: you install it by upload and it updates from amcharts.com.
 
 Features:
 
@@ -68,6 +71,8 @@ New installs use amCharts 5. You can switch to amCharts 4 or 3 in the plugin set
 Not in the plugin itself: there you edit the chart's HTML and JavaScript directly, starting from working code for each chart type.
 
 To build charts visually, use [amCharts Chart Maker](https://live.amcharts.com/). Publish your chart there, then paste its link (e.g. `https://amcharts.page/your-name/your-chart`) on its own line in a post or page, or use the "Chart Maker link (embed)" block. In the classic editor, use the Chart Maker tab in the amCharts popup.
+
+To keep visually edited charts stored in your own WordPress site, use the separate [amCharts Chart Maker plugin](https://www.amcharts.com/chart-maker/wordpress/). It has a block, an Elementor widget and a shortcode, and works with WPML and Polylang. It is free to use and charts show a small amCharts logo. It is not on WordPress.org: download it from amcharts.com and install it under Plugins → Add New → Upload Plugin.
 
 For examples and docs, see the [amCharts 5 documentation](https://docs.amcharts.com/v5/).
 
@@ -131,6 +136,12 @@ Yes. You can create language-specific versions of charts and maps, and the plugi
 6. Plugin settings: amCharts version, permissions, and CDN or self-hosted libraries.
 
 == Changelog ==
+
+= 1.4.13 =
+* Fixed PHP warnings when opening a new chart with an unknown chart type, and when quick-editing charts or saving settings.
+* Updated minimum requirements to WordPress 5.6 and PHP 7.4.
+* Updated the plugin description.
+* Updated the "Can I edit charts visually?" FAQ and the Chart Maker settings.
 
 = 1.4.12 =
 * Security: added permission and nonce checks to admin AJAX requests, and limited the library path search.

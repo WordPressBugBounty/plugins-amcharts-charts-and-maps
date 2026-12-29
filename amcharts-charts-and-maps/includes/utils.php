@@ -8,6 +8,18 @@ function amcharts_is_new_post() {
 }
 
 /**
+ * Returns the chart type requested for a new chart (?chart_type=), or an empty
+ * string if none was requested or it isn't a known type
+ */
+function amcharts_get_requested_chart_type( $settings ) {
+  if ( ! amcharts_is_new_post() || empty( $_GET['chart_type'] ) )
+    return '';
+
+  $type = sanitize_key( wp_unslash( $_GET['chart_type'] ) );
+  return isset( $settings['chart_types'][$type] ) ? $type : '';
+}
+
+/**
  * Returns the list of available chart types
  */
 function amcharts_get_chart_types($version = '3') {

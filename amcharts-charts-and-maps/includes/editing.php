@@ -62,8 +62,8 @@ function amcharts_resources_box ( $post ) {
 	$libs = array_merge( $libs, amcharts_split_libs( $settings['custom_resources'] ) );
 	
 	// new?
-	if ( amcharts_is_new_post() && ! empty( $_GET['chart_type'] ) ) {
-		$post_resources = $settings['chart_types'][$_GET['chart_type']]['default_resources'];
+	if ( $chart_type = amcharts_get_requested_chart_type( $settings ) ) {
+		$post_resources = $settings['chart_types'][$chart_type]['default_resources'];
 	}
 	?>
 
@@ -100,8 +100,8 @@ function amcharts_html_box ( $post ) {
 	$settings = get_option( 'amcharts_options', amcharts_get_defaults() );
 	
 	// new?
-	if ( amcharts_is_new_post() && ! empty( $_GET['chart_type'] ) ) {
-		$html = $settings['chart_types'][$_GET['chart_type']]['default_html'];
+	if ( $chart_type = amcharts_get_requested_chart_type( $settings ) ) {
+		$html = $settings['chart_types'][$chart_type]['default_html'];
 	}
 	?>
 	
@@ -131,8 +131,8 @@ function amcharts_javascript_box ( $post ) {
 	$settings = get_option( 'amcharts_options', amcharts_get_defaults() );
 	
 	// new?
-	if ( amcharts_is_new_post() && ! empty( $_GET['chart_type'] ) ) {
-		$javascript = $settings['chart_types'][$_GET['chart_type']]['default_javascript'];
+	if ( $chart_type = amcharts_get_requested_chart_type( $settings ) ) {
+		$javascript = $settings['chart_types'][$chart_type]['default_javascript'];
 	}
 	?>
 	
@@ -194,7 +194,7 @@ function amcharts_misc_box ( $post ) {
 
 	// new?
 	if ( amcharts_is_new_post() ) {
-		$slug = amcharts_generate_slug( empty( $_GET['chart_type'] ) ? '' : $_GET['chart_type'] );
+		$slug = amcharts_generate_slug( amcharts_get_requested_chart_type( get_option( 'amcharts_options', amcharts_get_defaults() ) ) );
 	}
 	else {
 		$slug = get_post_meta( $post->ID, '_amcharts_slug', true );
@@ -226,7 +226,7 @@ function amcharts_save_post ( $post_id ) {
 	// checks
 	if ( !isset( $_POST['post_type'] ) || !in_array( $_POST['post_type'], array( 'amchart' ) ) ) return;
 	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) return;
-	if ( !wp_verify_nonce( $_POST['amcharts_nonce'], AMCHARTS_NONCE ) ) return;
+	if ( !isset( $_POST['amcharts_nonce'] ) || !wp_verify_nonce( $_POST['amcharts_nonce'], AMCHARTS_NONCE ) ) return;
 	if ( !current_user_can( 'edit_page', $post_id ) && !current_user_can( 'edit_post', $post_id ) ) return;
 	
 	// revision
@@ -360,6 +360,13 @@ function amcharts_admin_footer () {
 						<a href="<?php echo esc_url( AMCHARTS_CHART_MAKER_URL ); ?>" target="_blank" rel="noopener" class="button"><?php _e( 'Open Chart Maker', 'amcharts' ); ?></a>
 						<span class="description"><?php _e( 'Build charts and maps visually, no coding needed.', 'amcharts' ); ?></span>
 					</p>
+					<p class="description"><?php
+						printf(
+							/* translators: %s: link to the amCharts Chart Maker plugin page */
+							__( 'Want to edit charts visually and store them right in WordPress? Try the %s (a separate plugin, not on WordPress.org).', 'amcharts' ),
+							'<a href="' . esc_url( AMCHARTS_CHART_MAKER_PLUGIN_URL ) . '" target="_blank" rel="noopener">' . __( 'amCharts Chart Maker plugin', 'amcharts' ) . '</a>'
+						);
+					?></p>
 
 				</div>
 				<div id="tabs-local">

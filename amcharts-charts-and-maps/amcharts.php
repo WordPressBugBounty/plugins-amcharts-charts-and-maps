@@ -1,18 +1,19 @@
 <?php
 /**
  * @package amcharts
- * @version 1.4.12
+ * @version 1.4.13
  */
 /*
 Plugin Name: amCharts: Code-based Charts
-Description: Use this plugin to easily add interactive charts and maps using amChart's JavaScript Charts and JavaScript Maps products
+Description: Write interactive amCharts charts and maps in code, then add them to your posts and pages using a block, a shortcode or PHP.
 Author: amCharts
-Requires at least: 3.5
+Requires at least: 5.6
+Requires PHP: 7.4
 Tested up to: 7.2.0
-Version: 1.4.12
-Stable tag: 1.4.12
+Version: 1.4.13
+Stable tag: 1.4.13
 License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: amcharts
 Domain Path: /langs
 
@@ -33,7 +34,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 */
 
 // defaults
-define( 'AMCHARTS_VERSION', '1.4.12' );
+define( 'AMCHARTS_VERSION', '1.4.13' );
 define( 'AMCHARTS_BASE', __FILE__ );
 define( 'AMCHARTS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AMCHARTS_BASE_URL', plugins_url( '', __FILE__ ) );

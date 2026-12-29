@@ -336,6 +336,7 @@ function amcharts_deactivate () {
  */
 
 define( 'AMCHARTS_CHART_MAKER_URL', 'https://live.amcharts.com/' );
+define( 'AMCHARTS_CHART_MAKER_PLUGIN_URL', 'https://www.amcharts.com/chart-maker/wordpress/' );
 
 wp_oembed_add_provider( '#^https://(amcharts\.page|chart\.amcharts\.com)/[a-z0-9-]+/[a-z0-9-]+/?$#', 'https://live.amcharts.com/api/oembed', true );
 
